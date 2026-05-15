@@ -12,33 +12,37 @@
   <script src="index.js"></script>
 </head>
 
-<body>
-  <div id="game_grid">
-    <div class="card">
-      <img id="img1" class="front_face" src="001.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
+<body class="light">
+
+  <header id="controls">
+    <h1>Pokémon Memory</h1>
+
+    <div id="difficulty_btns">
+      <button class="diff-btn" data-diff="easy">Easy</button>
+      <button class="diff-btn active" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+
+      <div id="theme_toggle">
+        <button id="theme_btn">Dark</button>
+      </div>
     </div>
-    <div class="card">
-      <img id="img2" class="front_face" src="002.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
-    </div>
-    <div class="card">
-      <img id="img3" class="front_face" src="003.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
-    </div>
-    <div class="card">
-      <img id="img4" class="front_face" src="001.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
-    </div>
-    <div class="card">
-      <img id="img5" class="front_face" src="002.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
-    </div>
-    <div class="card">
-      <img id="img6" class="front_face" src="003.png" alt="">
-      <img class="back_face" src="back.webp" alt="">
+  </header>
+
+  <section id="status">
+    <span>Clicks: <strong id="stat_clicks">0</strong></span>
+    <span>Pairs Matched: <strong id="stat_matched">0</strong></span>
+    <span>Pairs Left: <strong id="stat_left">0</strong></span>
+    <span>Total Pairs: <strong id="stat_total">0</strong></span>
+    <span>Time: <strong id="stat_time">--</strong></span>
+  </section>
+  <div id="overlay" class="hidden">
+    <div id="overlay_box">
+      <p id="overlay_msg"></p>
+      <button id="overlay_close">Play Again</button>
     </div>
   </div>
+
+  <main id="game_grid"></main>
 </body>
 
 </html>
