@@ -1,7 +1,7 @@
 const DIFFICULTIES = {
-  easy: { pairs: 3, time: 60 },
-  medium: { pairs: 6, time: 90 },
-  hard: { pairs: 10, time: 120 },
+  easy: { pairs: 4, time: 60 },
+  medium: { pairs: 8, time: 90 },
+  hard: { pairs: 15, time: 120 },
 };
 
 let state = {
@@ -33,7 +33,7 @@ async function fetchPokemon(n) {
 
   return details.map(d => ({
     name: d.name,
-    img: d.sprites.other["officical-artwork"].front_default,
+    img:  d.sprites.other["official-artwork"].front_default,
   }));
 }
 
@@ -41,23 +41,35 @@ async function fetchPokemon(n) {
 function buildGrid(pokemonArray) {
   const $grid = $("#game_grid").empty();
 
-  const pairs = [...pokemonArray, ...pokemonArray].sort(() => Math.random() - 0.5);
+  if (state.difficulty === "easy") {
+    $grid.css("grid-template-columns", "repeat(4, 120px)");
+    $grid.css("grid-template-rows", "auto");
+    document.documentElement.style.setProperty("--card-size", "120px");
+  } else if (state.difficulty === "medium") {
+    $grid.css("grid-template-columns", "repeat(4, 100px)");
+    document.documentElement.style.setProperty("--card-size", "100px");
+  } else if (state.difficulty === "hard") {
+    $grid.css("grid-template-columns", "repeat(6, 80px)");
+    document.documentElement.style.setProperty("--card-size", "80px");
+  }
+
+  const pairs = [...pokemonArray, ...pokemonArray]
+    .sort(() => Math.random() - 0.5);
 
   pairs.forEach(({ name, img }) => {
-
     const $card = $(`
       <div class="card" data-name="${name}">
         <div class="card_inner">
           <img class="front_face" src="${img}" alt="${name}">
-          <div class="back_face"></div>
+          <img class="back_face" src="back.webp" alt="card back">
         </div>
       </div>
     `);
-
     $grid.append($card);
   });
 
   $(".card").on("click", onCardClick);
+  return pokemonArray.length;
 }
 
 //Functionality of what happens when player clicks card (match or no match)
@@ -124,7 +136,7 @@ function startTimer() {
 
 //Stopping timer for game
 function stopTimer() {
-  if (state.TimerID) {
+  if (state.timerID) {
     clearInterval(state.timerID);
     state.timerID = null;
   }
@@ -195,9 +207,10 @@ async function startGame() {
 
   try {
     const pokemon = await fetchPokemon(diff.pairs);
-    buildGrid(pokemon);
+    state.totalPairs = buildGrid(pokemon);
     state.lockBoard  = false;
     state.gameActive = true;
+    updateStatus();
     startTimer();
   } catch (err) {
     $("#game_grid").html("<p style='padding:20px;color:red'>Failed to load Pokémon. Check your connection.</p>");
@@ -240,6 +253,36 @@ function toggleTheme() {
   $("#theme_btn").text(isDark ? "Dark" : "Light");
 }
 
+//Empty grid while choosing size
+function buildEmptyGrid() {
+  const $grid = $("#game_grid").empty();
+  const diff = DIFFICULTIES[state.difficulty];
+  const totalCards = diff.pairs * 2;
+
+  if (state.difficulty === "easy") {
+    $grid.css("grid-template-columns", "repeat(4, 120px)");
+    $grid.css("grid-template-rows", "auto");
+    document.documentElement.style.setProperty("--card-size", "120px");
+  } else if (state.difficulty === "medium") {
+    $grid.css("grid-template-columns", "repeat(4, 100px)");
+    document.documentElement.style.setProperty("--card-size", "100px");
+  } else if (state.difficulty === "hard") {
+    $grid.css("grid-template-columns", "repeat(6, 80px)");
+    document.documentElement.style.setProperty("--card-size", "80px");
+  }
+
+  for (let i = 0; i < totalCards; i++) {
+    const $card = $(`
+      <div class="card">
+        <div class="card_inner">
+          <img class="back_face" src="back.webp" alt="card back">
+        </div>
+      </div>
+    `);
+    $grid.append($card);
+  }
+}
+
 //Setting up all buttons
 $(document).ready(function () {
 
@@ -247,6 +290,7 @@ $(document).ready(function () {
     $(".diff-btn").removeClass("active");
     $(this).addClass("active");
     state.difficulty = $(this).data("diff");
+    buildEmptyGrid();
   });
 
   $("#start_btn").on("click", startGame);

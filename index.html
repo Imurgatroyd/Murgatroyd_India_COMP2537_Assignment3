@@ -5,9 +5,12 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <title>Document</title>
   <link rel="stylesheet" href="style.css">
-  <!-- import jQuery -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="index.js"></script>
 </head>
@@ -15,26 +18,25 @@
 <body class="light">
 
   <header id="controls">
-    <h1>Pokémon Memory</h1>
-
-    <div id="difficulty_btns">
-      <button class="diff-btn" data-diff="easy">Easy</button>
-      <button class="diff-btn active" data-diff="medium">Medium</button>
-      <button class="diff-btn" data-diff="hard">Hard</button>
-
-      <div id="theme_toggle">
-        <button id="theme_btn">Dark</button>
+    <div id="controls_top">
+      <h1>Pokémon Memory</h1>
+      <button id="theme_btn">Dark</button>
+    </div>
+    <br>
+    <div id="controls_bottom">
+      <div id="difficulty_btns">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn active" data-diff="medium">Medium</button>
+        <button class="diff-btn" data-diff="hard">Hard</button>
+      </div>
+      <div id="action_btns">
+        <button id="start_btn">Start</button>
+        <button id="reset_btn">Reset</button>
+        <button id="powerup_btn" title="Reveal all cards for 2 s"> Power-Up</button>
       </div>
     </div>
   </header>
 
-  <section id="status">
-    <span>Clicks: <strong id="stat_clicks">0</strong></span>
-    <span>Pairs Matched: <strong id="stat_matched">0</strong></span>
-    <span>Pairs Left: <strong id="stat_left">0</strong></span>
-    <span>Total Pairs: <strong id="stat_total">0</strong></span>
-    <span>Time: <strong id="stat_time">--</strong></span>
-  </section>
   <div id="overlay" class="hidden">
     <div id="overlay_box">
       <p id="overlay_msg"></p>
@@ -42,7 +44,18 @@
     </div>
   </div>
 
-  <main id="game_grid"></main>
+  <div id="board_wrapper">
+    <main id="game_grid">
+  </main>
+</div>
+
+<footer id="status">
+  <span>Clicks: <strong id="stat_clicks">0</strong></span>
+  <span>Pairs Matched: <strong id="stat_matched">0</strong></span>
+  <span>Pairs Left: <strong id="stat_left">0</strong></span>
+  <span>Total Pairs: <strong id="stat_total">0</strong></span>
+  <span>Time: <strong id="stat_time">--</strong></span>
+</footer>
 </body>
 
 </html>
